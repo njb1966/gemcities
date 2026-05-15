@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editor — Gemcities</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="editor-shell">
+
+  <!-- Top nav -->
+  <nav class="editor-nav">
+    <a class="nav-logo" href="/"><svg viewBox="0 0 100 100" width="28" height="28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="52,16 74,30 82,55 68,80 36,80 22,55 30,30" fill="none" stroke="#065F46" stroke-width="2.5" opacity="0.9"/><polygon points="50,18 72,32 80,55 66,78 34,78 20,55 28,32" fill="none" stroke="#00C48C" stroke-width="2"/><polygon points="48,20 70,34 78,57 64,80 32,80 18,57 26,34" fill="none" stroke="#00E6A8" stroke-width="2" opacity="0.65"/><text x="50" y="52" fill="#00E6A8" font-family="'Segoe UI Symbol','Noto Sans Symbols',sans-serif" font-size="34" text-anchor="middle" dominant-baseline="middle">&#9802;</text></svg>Gem<span>cities</span></a>
+    <span class="filename-display" id="current-filename">No file open</span>
+    <span class="unsaved-dot" id="unsaved-dot" style="display:none" title="Unsaved changes">●</span>
+    <button class="btn btn-primary btn-sm" onclick="saveFile()">Save</button>
+    <button class="btn btn-secondary btn-sm" onclick="newFile()">New file</button>
+    <button class="btn btn-secondary btn-sm" onclick="newFolder()">New folder</button>
+    <button class="btn btn-secondary btn-sm" onclick="renameFile()">Rename</button>
+    <button class="btn btn-secondary btn-sm" onclick="deleteFile()">Delete</button>
+    <button class="btn btn-secondary btn-sm" onclick="api.export()" title="Download ZIP of your capsule">Export</button>
+    <a href="/settings.html" class="btn btn-secondary btn-sm">Settings</a>
+    <a href="https://ko-fi.com/gemcities" target="_blank" rel="noopener" class="btn btn-donate btn-sm">♥ Support Gemcities</a>
+    <button class="btn btn-secondary btn-sm" onclick="logout()">Sign out</button>
+  </nav>
+
+  <!-- File tree -->
+  <aside class="editor-sidebar">
+    <div class="pane-header">Files</div>
+    <div class="file-tree" id="file-tree"></div>
+    <div id="storage-indicator" style="padding:0.5rem 0.75rem;border-top:1px solid #e9ecef;flex-shrink:0"></div>
+  </aside>
+
+  <!-- Editor -->
+  <div class="editor-pane">
+    <div class="pane-header">
+      Edit
+      <span style="font-size:0.72rem;color:#adb5bd;font-weight:400">Ctrl+S to save</span>
+    </div>
+    <textarea id="editor-textarea" placeholder="Open a file to start editing…"></textarea>
+  </div>
+
+  <!-- Preview -->
+  <div class="editor-preview">
+    <div class="pane-header">Preview</div>
+    <div id="preview-content"></div>
+  </div>
+
+</div>
+
+<!-- Input modal -->
+<div class="modal-overlay hidden" id="modal">
+  <div class="modal">
+    <h3 id="modal-title">Input</h3>
+    <input type="text" id="modal-input" style="width:100%;margin-bottom:0" class="form-group">
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="modal-cancel">Cancel</button>
+      <button class="btn btn-primary" id="modal-ok">OK</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="/js/api.js"></script>
+<script src="/js/preview.js"></script>
+<script src="/js/editor.js"></script>
+</body>
+</html>
